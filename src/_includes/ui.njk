@@ -1,0 +1,38 @@
+{% macro icon(name, size=22) -%}
+<svg width="{{ size }}" height="{{ size }}" class="icon" aria-hidden="true"><use href="#{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro heart(p) %}
+<button type="button" class="favorite" data-heart="{{ p.id }}" aria-pressed="false" aria-label="Ulubione: {{ p.name }}">{{ icon("heart") }}</button>
+{% endmacro %}
+
+{% macro cards(products) %}
+<div class="products">
+  {% for p in products %}
+  <article class="card">
+    <a href="{{ p.url | url }}">
+      <div class="frame">
+        <img loading="lazy" src="{{ ('/img/' + p.image + '.webp') | url }}" alt="{{ p.alt }}" width="450" height="540">
+        {% if p.preview %}<small class="badge">Wizualizacja</small>{% endif %}
+      </div>
+      <h3>{{ p.name }}</h3>
+      <span>{{ p.price }} zł</span>
+    </a>
+    {{ heart(p) }}
+  </article>
+  {% endfor %}
+</div>
+<p class="note">Ceny są poglądowe. Dostępność i wycenę potwierdzam indywidualnie na Instagramie.</p>
+{% endmacro %}
+
+{% macro creator() %}
+<section class="feature wrap">
+  <img src="{{ '/img/kreator.webp' | url }}" alt="Owocowe naszyjniki z różnymi koralikami w pracowni Li Modeli" loading="lazy" width="640" height="790">
+  <div>
+    <span class="eyebrow">Twój projekt</span>
+    <h2>Stwórz własny <em>naszyjnik</em></h2>
+    <p>Malina obok gruszki czy sznur samych borówek? Wybierz bazę i ułóż owoce w takiej kolejności, jak lubisz.</p>
+    <a class="button" href="{{ '/kreator/' | url }}">Zaprojektuj naszyjnik {{ icon("arrow") }}</a>
+  </div>
+</section>
+{% endmacro %}

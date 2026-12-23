@@ -1,0 +1,13 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ "/" | absolute }}</loc></url>
+  <url><loc>{{ "/kreator/" | absolute }}</loc></url>
+  {% for group in shop.collections %}<url><loc>{{ ("/" + group.id + "/") | absolute }}</loc></url>
+  {% endfor %}
+  {% for product in shop.products %}{% if not product.preview %}<url><loc>{{ product.url | absolute }}</loc></url>
+  {% endif %}{% endfor %}
+</urlset>

@@ -1,0 +1,16 @@
+{
+  "name": "limodeli",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@fontsource-variable/cormorant-garamond": "5.3.1",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "cheerio": "1.2.0"
+  }
+}

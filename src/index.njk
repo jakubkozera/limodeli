@@ -1,0 +1,53 @@
+---
+layout: base.njk
+title: Ręcznie robiona biżuteria z gliny – kolczyki i naszyjniki
+description: Odkryj Li Modeli. Ręcznie lepione kolczyki w kształcie kwiatów, naszyjniki z miniaturowymi owocami, perły i kamienie. Zaprojektuj własny naszyjnik.
+---
+{% from "ui.njk" import icon, cards, creator %}
+<section class="hero">
+  <div class="intro">
+    <div>
+      <span class="eyebrow">Biżuteria handmade</span>
+      <h1>Biżuteria, która<br><em>rozkwita<svg aria-hidden="true" viewBox="0 0 50 50"><path d="M8 25Q13 7 18 3M21 32Q35 15 43 14M27 44Q40 39 46 42"/></svg></em></h1>
+      <p>Ręcznie lepione kwiaty i miniaturowe owoce z gliny polimerowej w połączeniu z perłami i kamieniami.</p>
+      <a class="button" href="{{ '/sklep/' | url }}">Odkryj biżuterię {{ icon("arrow") }}</a>
+    </div>
+  </div>
+  <div class="slides" aria-label="Zdjęcia z kolekcji" role="region">
+    <a href="{{ '/produkt/mak/' | url }}">
+      <img src="{{ '/img/mak.webp' | url }}" srcset="{{ '/img/mak-maly.webp' | url }} 760w, {{ '/img/mak.webp' | url }} 1440w" sizes="(max-width: 720px) 100vw, 54vw" width="1440" height="1240" fetchpriority="high" alt="Kolczyki Różowy Mak – ręcznie lepiony kwiat z gliny polimerowej">
+    </a>
+    <a hidden href="{{ '/produkt/owoce/' | url }}"><img loading="lazy" src="{{ '/img/owoce.webp' | url }}" alt="Naszyjnik Owocowe Lato nad morzem"></a>
+    <a hidden href="{{ '/produkt/borowki/' | url }}"><img loading="lazy" src="{{ '/img/borowki.webp' | url }}" alt="Naszyjnik Borówki na tle letniej łąki"></a>
+    <div class="controls">
+      <button aria-label="Poprzednie zdjęcie">{{ icon("arrow") }}</button>
+      <span aria-live="polite">01</span><i></i>03
+      <button aria-label="Następne zdjęcie">{{ icon("arrow") }}</button>
+    </div>
+  </div>
+</section>
+<section class="wrap section categories">
+  <h2>{{ icon("sprig",44) }}Kategorie{{ icon("sprig",44) }}</h2>
+  <div>
+    {% for cat in shop.categories %}
+    <a href="{{ cat.url | url }}">
+      <div class="frame"><img src="{{ ('/img/' + cat.image + '.webp') | url }}" width="250" height="300" alt=""></div>
+      {{ cat.name }} {{ icon("up-right",15) }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{{ creator() }}
+<section class="wrap section">
+  <div class="section-title"><h2>Z pracowni</h2><a class="text-link" href="{{ '/sklep/' | url }}">Zobacz wszystko {{ icon("arrow") }}</a></div>
+  {{ cards(shop.products.slice(0,4)) }}
+</section>
+<section class="story" id="pracownia">
+  <img src="{{ '/img/pracownia.webp' | url }}" alt="Ręczne lepienie miniaturowej maliny w pracowni" width="360" height="440" loading="lazy">
+  <div>
+    <span class="eyebrow">O Li Modeli</span>
+    <h2>Cześć, jestem <em>Patrycja</em></h2>
+    <p>W mojej pracowni z małych kawałków gliny polimerowej powstają kwiaty i owoce. Formuję je płatek po płatku, pestka po pestce. Potem dobieram perły i kamienie, aż wszystko do siebie pasuje.</p>
+    <a class="text-link" href="{{ shop.instagram }}">Zajrzyj na Instagram {{ icon("up-right",16) }}</a>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: Stwórz własny naszyjnik z owocami
+description: Wybierz kolor bazy i ułóż miniaturowe owoce z gliny w kreatorze Li Modeli. Zobacz projekt naszyjnika i zapytaj Patrycję o wycenę.
+---
+{% from "ui.njk" import icon %}
+<section class="page">
+  <div class="page-title">
+    <h1>Stwórz własny <em>naszyjnik</em></h1>
+    <p>Wybierz bazę i dodawaj owoce od lewej do prawej. Możesz powtarzać ulubiony owoc.</p>
+  </div>
+  <div class="builder">
+    <div class="preview">
+      <svg viewBox="0 0 480 380" role="img" aria-label="Podgląd naszyjnika">
+        <defs>
+          <radialGradient id="bead" cx=".3" cy=".25" r=".8">
+            <stop stop-color="#fff"/><stop offset=".45" stop-color="var(--bead)"/><stop offset="1" stop-color="var(--shade)"/>
+          </radialGradient>
+          <g id="leaf"><path fill="#67834a" d="M0-10q-14 2-15-10Q-4-21 0-10Z"/><path stroke="#66432e" stroke-width="2" d="M0-8q0-9 4-12"/></g>
+          <radialGradient id="berry" cx=".3" cy=".25" r=".8">
+            <stop stop-color="#ff9b9b"/><stop offset="1" stop-color="#b3214a"/>
+          </radialGradient>
+          <g id="fruit0" fill="url(#berry)">
+            <circle r="6" cy="13"/><circle r="6" cx="-5" cy="6"/><circle r="6" cx="5" cy="6"/>
+            <circle r="6" cx="-10" cy="-1"/><circle r="6" cy="-1"/><circle r="6" cx="10" cy="-1"/>
+            <circle r="6" cx="-6" cy="-9"/><circle r="6" cx="5" cy="-9"/>
+          </g>
+          <g id="fruit1">
+            <path fill="#c5bc55" d="M-15 7C-15 1-9-2-8-7Q0-23 8-7C9-2 15 1 15 7C15 23-15 23-15 7Z"/>
+            <use href="#leaf"/><ellipse cx="-8" cy="6" rx="3" ry="5" fill="#ece18c"/>
+          </g>
+          <g id="fruit2">
+            <path fill="#da5957" d="M0-11C16-18 22-2 12 13Q8 19 0 16Q-8 19-12 13C-22-2-16-18 0-11"/>
+            <use href="#leaf"/><ellipse cx="-9" cy="-3" rx="3" ry="5" fill="#ffad86"/>
+          </g>
+          <g id="fruit3">
+            <circle r="15" fill="#505488"/><circle r="10" cx="-3" cy="-4" fill="#7478a8"/>
+            <path fill="#333556" d="m0-11 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z"/>
+          </g>
+          <g id="fruit4">
+            <circle cy="2" r="16" fill="#ed943a"/><circle cx="-4" cy="-2" r="10" fill="#ffb952"/><use href="#leaf"/>
+          </g>
+        </defs>
+        <g id="strand"></g>
+      </svg>
+      <p>Szkic Twojego naszyjnika</p>
+    </div>
+    <div>
+      <fieldset><legend>1. Baza</legend>
+        {% for base in shop.bases %}<label><input type="radio" name="base" value="{{ base }}"{% if loop.first %} checked{% endif %}>{{ base }}</label>{% endfor %}
+      </fieldset>
+      <fieldset><legend>2. Owoce (od 1 do 7)</legend>
+        <div class="fruit-options">
+        {% for fruit in shop.fruits %}
+          <button data-fruit="{{ fruit }}"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#fruit{{ loop.index0 }}"/></svg>{{ fruit }}</button>
+        {% endfor %}
+        </div>
+      </fieldset>
+      <p aria-live="polite" id="selection"></p>
+      <div class="actions">
+        <button class="text-link" id="undo" disabled>Cofnij</button>
+        <button class="text-link" id="reset" disabled>Wyczyść</button>
+      </div>
+      <button class="button" id="save" disabled>Dodaj projekt do koszyka {{ icon("bag",20) }}</button>
+      <p class="note">Każdy projekt wyceniam indywidualnie. W koszyku możesz skopiować szczegóły do wiadomości na Instagramie.</p>
+    </div>
+  </div>
+</section>
